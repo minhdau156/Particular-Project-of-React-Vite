@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import reactLogo from './assets/react.svg'
 import viteLogo from '/vite.svg'
 import './App.css'
@@ -6,35 +6,24 @@ import './App.css'
 
 
 function App() {
-  const [backgroundColor, setBackgroundColor] = useState('#ffffff')
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
 
-  const colors = ['#ff0000', 'white', 'green', 'yellow', 'pink', 'blue', 'aqua', 'purple', 'orange', 'black', 'gray']
+  useEffect(() => {
+    const handleMouseMove = (event) => {
+      setMousePosition({ x: event.clientX, y: event.clientY })
 
-  const handleColorChange = (color) => {
-    setBackgroundColor(color);
-  }
+    }
 
-
+    window.addEventListener('mousemove', handleMouseMove);
+  })
   return (
-    <div className="App" style={{ backgroundColor: backgroundColor }}>
-      <h1>Color Picker</h1>
-      <div className='color-palette'>
-        {colors.map((color, index) => (
-          <div
-            key={index}
-            className='color-box'
-            style={{ backgroundColor: color }}
-            onClick={() => { handleColorChange(color) }}> </div>
-        ))}
-
-      </div>
-
-      <div className='custom-color-picker'>
-        <input type="color" value={backgroundColor} onChange={(e) => { handleColorChange(e.target.value) }} />
-      </div>
-
+    <div>
+      <h2>Mouse Position</h2>
+      <p>X: {mousePosition.x}</p>
+      <p>Y: {mousePosition.y}</p>
     </div>
-  );
+  )
+
 
 }
 
